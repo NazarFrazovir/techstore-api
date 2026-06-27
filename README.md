@@ -42,6 +42,20 @@ Swagger UI: [http://localhost:8081/swagger-ui.html](http://localhost:8081/swagge
 | PUT | `/api/v1/products/{id}` | Update product |
 | DELETE | `/api/v1/products/{id}` | Delete product |
 
+## API (phase 2)
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/api/v1/carts/{userId}/items` | Add product to cart |
+| GET | `/api/v1/carts/{userId}` | Get cart |
+| DELETE | `/api/v1/carts/{userId}/items/{productId}` | Remove item from cart |
+| POST | `/api/v1/orders` | Checkout cart (`{"userId": 1}`) |
+| GET | `/api/v1/orders/{id}` | Get order by id |
+| GET | `/api/v1/orders?userId=1` | List user orders |
+| PATCH | `/api/v1/orders/{id}/status` | Update order status |
+
+Order statuses: `PENDING` → `PAID` → `SHIPPED` → `DELIVERED`, or `CANCELLED` (restores stock).
+
 ## Git branches
 
 | Branch | Purpose |

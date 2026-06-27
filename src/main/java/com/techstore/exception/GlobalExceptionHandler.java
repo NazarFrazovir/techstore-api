@@ -23,6 +23,20 @@ public class GlobalExceptionHandler {
 		return buildResponse(HttpStatus.NOT_FOUND, ex.getMessage(), request.getRequestURI());
 	}
 
+	@ExceptionHandler({ InsufficientStockException.class, BusinessRuleException.class })
+	public ResponseEntity<ErrorResponse> handleConflict(
+			RuntimeException ex,
+			HttpServletRequest request) {
+		return buildResponse(HttpStatus.CONFLICT, ex.getMessage(), request.getRequestURI());
+	}
+
+	@ExceptionHandler(InvalidOrderStatusException.class)
+	public ResponseEntity<ErrorResponse> handleInvalidStatus(
+			InvalidOrderStatusException ex,
+			HttpServletRequest request) {
+		return buildResponse(HttpStatus.BAD_REQUEST, ex.getMessage(), request.getRequestURI());
+	}
+
 	@ExceptionHandler(MethodArgumentNotValidException.class)
 	public ResponseEntity<ErrorResponse> handleValidation(
 			MethodArgumentNotValidException ex,
