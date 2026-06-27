@@ -29,6 +29,19 @@ Maven Wrapper is included — no global Maven install required.
 
 Health check: [http://localhost:8081/api/v1/health](http://localhost:8081/api/v1/health)
 
+Swagger UI: [http://localhost:8081/swagger-ui.html](http://localhost:8081/swagger-ui.html)
+
+## API (phase 1)
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/v1/categories` | List product categories |
+| GET | `/api/v1/products` | List products (`?category=laptops&brand=Apple&page=0&size=20`) |
+| GET | `/api/v1/products/{id}` | Get product by id |
+| POST | `/api/v1/products` | Create product |
+| PUT | `/api/v1/products/{id}` | Update product |
+| DELETE | `/api/v1/products/{id}` | Delete product |
+
 ## Git branches
 
 | Branch | Purpose |
