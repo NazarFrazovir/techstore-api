@@ -27,7 +27,7 @@ Maven Wrapper is included — no global Maven install required.
 ./mvnw spring-boot:run
 ```
 
-Health check: [http://localhost:8080/api/v1/health](http://localhost:8080/api/v1/health)
+Health check: [http://localhost:8081/api/v1/health](http://localhost:8081/api/v1/health)
 
 ## Git branches
 
